@@ -6,6 +6,19 @@ An OSINT-oriented system for collecting public RSS/news sources, cleaning conten
 
 This repository retains material from the upstream [SleepySoft/IntelligenceIntegrationSystem](https://github.com/SleepySoft/IntelligenceIntegrationSystem/tree/dev). See the original attribution and [Apache License 2.0](LICENSE).
 
+## First use: trace the data flow before startup
+
+Suppose you have one invented news article in a test RSS feed you control and want its summary and rating available in a local management page. Check the environment first, rather than launching the entire historical news collector set.
+
+| Step | Actual configuration area | Expected outcome |
+| --- | --- | --- |
+| Local data | intelligence_hub.mongodb in config.json | Points to an isolated test database, not existing production data |
+| Authorized feeds | CrawlTasks and collector settings | Use an explicitly authorized test source, with unnecessary collectors disabled |
+| Optional summary | intelligence_hub.ai_service | Your own authorized service credentials and synthetic article; external model calls may incur charges |
+| Admin page | intelligence_hub_web_service.service | Open the configured service address, not an assumed production endpoint |
+
+Copy [config_example.json](config_example.json), then review its actual fields. Never commit real keys. Start the Hub, then enable just one authorized test collector in an isolated environment. If the page remains empty, confirm collector submission before checking cached/archive records and analysis logs. If the output fails validation, check the model and prompts.py before retrying. Scores do not replace source verification.
+
 ## Motivation
 
 Large daily news volumes and click-oriented headlines can make it difficult to identify useful information. The project explores filtering titles, generating summaries, and retaining selected articles. Model summaries and scores are aids, not verified factual judgments; respect original sources and republication rights.
