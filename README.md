@@ -1,8 +1,20 @@
-## IntelligenceIntegrationSystem
+# IntelligenceIntegrationSystem — 情报整合系统
+
+[English](README_EN.md)
+
+以公开 RSS 数据为起点的新闻采集、清洗、AI 摘要分析、评分筛选、发布和归档系统（OSINT）。可供维护者管理抓取模块、查看处理结果和查询历史数据。
+
+## 阅读导航
+
+- [原理与实现](#原理与实现)：采集、IntelligenceHub、分析、网页发布与存储。
+- [环境配置及部署运行](#环境配置及部署运行)：Python、MongoDB、Playwright、配置、登录与启动。
+- [其它工具](#其它工具) · [已接入的网站](#已接入的网站) · [意见和建议](#意见和建议)。
+
+**部署边界：** 以下内容来自仓库及保留的上游说明，未在本次文档维护中运行服务。请先在本地测试数据库和合法公开信息源上验证；模型生成内容和评分并非事实核查结论，转载时需尊重来源使用条款和版权。
 
 情报整合系统：通过抓取主流新闻网站的公开新闻，并使用AI进行分析和评分的情报系统。属于OSINT的一种。
 
-项目地址：[https://github.com/SleepySoft/IntelligenceIntegrationSystem](https://github.com/SleepySoft/IntelligenceIntegrationSystem/tree/dev)
+上游项目：[SleepySoft/IntelligenceIntegrationSystem](https://github.com/SleepySoft/IntelligenceIntegrationSystem/tree/dev)。本仓库为其代码副本/衍生版本，请参阅上游归属及 [Apache 2.0 许可证](LICENSE)。
 
 ## 起因
 
@@ -43,9 +55,9 @@
 
 + [IntelligenceHub.py](IntelligenceHub.py)（IHub）：程序的核心。所有的信息都会提交汇总至此，由该模块进行处理、分析、归档，并提供查询功能。
 + [IntelligenceHubWebService.py](IntelligenceHubWebService.py)：为IHub提供网络服务的模块，包括API、网页发布和鉴权。
-+ 
+
 + [IntelligenceHubStartup.py](IntelligenceHubStartup.py)：初始化所有子组件、IntelligenceHub和IntelligenceHubWebService。
-+ [IntelligenceHubLauncher.py](IntelligenceHubStartup.py)：IHub的**启动**器，选用合适的backend载入IntelligenceHubWebService的wsgi_app，
++ [IntelligenceHubLauncher.py](IntelligenceHubLauncher.py)：IHub的**启动**器，选用合适的backend载入IntelligenceHubWebService的wsgi_app，
   > [20250910] 提供Flask原生、waitress、gunicorn三种WSGI服务器，默认服务器为waitress。
   > 
   > 注意gunicorn仅支持Linux。
@@ -83,7 +95,7 @@
 + [AIServiceRotator.py](ServiceComponent/AIServiceRotator.py)
 + [AiServiceBalanceQuery.py](Tools/AiServiceBalanceQuery.py)
 
-> 为了节约成本，程序可以使用硅基流动刷邀请的14元余额的矿渣账号进行分析。
+> 分析服务可根据正常授权的 API 额度和余额进行选择。请仅使用自己合法拥有、由服务提供商授权的 API 凭据。
 > 
 > 这两个模块实现查询余额，并根据余额情况对Token进行自动选择和轮转的功能。
 
@@ -158,13 +170,12 @@
 
 ```
 # Clone this project to your local
-git clone https://github.com/SleepySoft/IntelligenceIntegrationSystem.git
+git clone https://github.com/ksda9001/IntelligenceIntegrationSystem.git
 
 # Enter this project dir
 cd IntelligenceIntegrationSystem
 
-# Check development branch
-git checkout dev
+# This repository uses its default main branch
 
 # Important: Fetch sub modules
 git submodule update --init --recursive
@@ -197,13 +208,13 @@ python ServiceEngine.py
 
 #### 程序以外的配置
 
-+ 重要：运将 config_example.json 复制为 config.json，按照实际情况更改配置（默认能启动，但不能进行分析）。
++ 重要：将 config_example.json 复制为 config.json，按照实际情况更改配置（默认能启动，但不能进行分析）。
 > 
 > 配置主要在 [IntelligenceHubStartup.py](IntelligenceHubStartup.py) 中载入，阅读该文件可以知道各配置项的用法。
 > 
 > 如果想使用AI进行情报分析，需要配置 ai_service 项，包括token。
 > 
-> 如果想使用咸鱼上购买的批量14元key，需要配置 ai_service_rotator 项，指定key文件。
+> 如需使用多个已授权的服务凭据，请按实际配置字段审核 ai_service_rotator，不要使用来源不明的账户或密钥。
 > 
 > 对于抓取外网新闻，需要配置 global_site_proxy。
 > 
@@ -212,9 +223,9 @@ python ServiceEngine.py
 
 #### 使用
 
-+ 程序运行后，打开 [localhost:5000/login](localhost:5000/login) 输入刚才配置的账号密码进入后台页面。
++ 程序运行后，打开 [localhost:5000/login](http://localhost:5000/login) 输入刚才配置的账号密码进入后台页面。
 
-+ 打开[localhost:5000](localhost:5000)则是无密码的公开页面。
++ 打开[localhost:5000](http://localhost:5000)则是无密码的公开页面。
 
 
 ## 其它工具
@@ -222,7 +233,7 @@ python ServiceEngine.py
 + MongoDB工具
   > https://www.mongodb.com/try/download/database-tools
   > 
-  > 用以导出/导出MongoDB记录，可以配合[mongodb_exporter.py](Scripts/mongodb_exporter.py)一系列脚本使用。
+  > 用于导入/导出 MongoDB 记录，可以配合[mongodb_exporter.py](Scripts/mongodb_exporter.py)一系列脚本使用。
 
 
 ## 已接入的网站
